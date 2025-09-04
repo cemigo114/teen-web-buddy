@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Buddy Settings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 40px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .header .subtitle {
+      font-size: 16px;
+      color: #666;
+    }
+
+    .settings-section {
+      margin-bottom: 30px;
+      background: #f8fafc;
+      padding: 25px;
+      border-radius: 15px;
+      border-left: 4px solid #667eea;
+    }
+
+    .settings-section h2 {
+      font-size: 20px;
+      color: #333;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .setting-item {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      background: white;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .setting-label {
+      flex: 1;
+    }
+
+    .setting-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .setting-desc {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .setting-control {
+      margin-left: 20px;
+    }
+
+    input[type="number"], select {
+      padding: 8px 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 14px;
+      width: 120px;
+    }
+
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 50px;
+      height: 26px;
+      background: #ccc;
+      border-radius: 13px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .toggle-switch.active {
+      background: #667eea;
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 22px;
+      height: 22px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+
+    .toggle-switch.active::after {
+      transform: translateX(24px);
+    }
+
+    .categories-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      margin-top: 15px;
+    }
+
+    .category-group {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .category-group.productive {
+      border-color: #4CAF50;
+    }
+
+    .category-group.distracting {
+      border-color: #FF6B35;
+    }
+
+    .category-group.neutral {
+      border-color: #6c757d;
+    }
+
+    .category-group h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .category-group textarea {
+      width: 100%;
+      height: 100px;
+      padding: 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    .save-button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 30px;
+      transition: transform 0.2s ease;
+    }
+
+    .save-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      text-align: center;
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .categories-list {
+        grid-template-columns: 1fr;
+      }
+      
+      .setting-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+      
+      .setting-control {
+        margin-left: 0;
+        width: 100%;
+      }
+      
+      input[type="number"], select {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>⚙️ Study Buddy Settings</h1>
+      <div class="subtitle">Customize your learning companion</div>
+    </div>
+
+    <div class="settings-section">
+      <h2>🔔 Notifications</h2>
+      
+      <div class="setting-item">
+        <div class="setting-label">
+          <div class="setting-title">Enable Notifications</div>
+          <div class="setting-desc">Get friendly reminders from your study buddy</div>
+        </div>
+        <div class="setting-control">
+          <div class="toggle-switch active" id="enableNotifications"></div>
+        </div>
+      </div>
+      
+      <div class="setting-item">
+        <div class="setting-label">
+          <div class="setting-title">Reminder Interval</div>
+          <div class="setting-desc">How often to show gentle reminders (minutes)</div>
+        </div>
+        <div class="setting-control">
+          <input type="number" id="reminderInterval" value="30" min="5" max="120">
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2>🎯 Goals & Progress</h2>
+      
+      <div class="setting-item">
+        <div class="setting-label">
+          <div class="setting-title">Daily Study Goal</div>
+          <div class="setting-desc">Target study time per day (minutes)</div>
+        </div>
+        <div class="setting-control">
+          <input type="number" id="dailyGoal" value="120" min="30" max="480">
+        </div>
+      </div>
+      
+      <div class="setting-item">
+        <div class="setting-label">
+          <div class="setting-title">Strict Mode</div>
+          <div class="setting-desc">Block distracting sites completely during focus mode</div>
+        </div>
+        <div class="setting-control">
+          <div class="toggle-switch" id="strictMode"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2>🌐 Website Categories</h2>
+      <div class="setting-desc" style="margin-bottom: 20px;">
+        Customize which websites are considered productive, distracting, or neutral. 
+        Enter one website per line (e.g., "github.com").
+      </div>
+      
+      <div class="categories-list">
+        <div class="category-group productive">
+          <h3>📚 Productive Sites</h3>
+          <textarea id="productiveSites" placeholder="github.com&#10;stackoverflow.com&#10;coursera.org&#10;khanacademy.org"></textarea>
+        </div>
+        
+        <div class="category-group distracting">
+          <h3>📱 Distracting Sites</h3>
+          <textarea id="distractingSites" placeholder="youtube.com&#10;tiktok.com&#10;instagram.com&#10;twitter.com"></textarea>
+        </div>
+        
+        <div class="category-group neutral">
+          <h3>⚖️ Neutral Sites</h3>
+          <textarea id="neutralSites" placeholder="google.com&#10;wikipedia.org&#10;email.com"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2>🤖 Avatar Behavior</h2>
+      
+      <div class="setting-item">
+        <div class="setting-label">
+          <div class="setting-title">Avatar Personality</div>
+          <div class="setting-desc">Choose your study buddy's personality style</div>
+        </div>
+        <div class="setting-control">
+          <select id="avatarPersonality">
+            <option value="encouraging">Encouraging & Supportive</option>
+            <option value="playful">Playful & Fun</option>
+            <option value="focused">Focused & Serious</option>
+            <option value="balanced">Balanced & Adaptive</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="setting-item">
+        <div class="setting-label">
+          <div class="setting-title">Show Avatar on All Sites</div>
+          <div class="setting-desc">Display your study buddy on all websites (not just distracting ones)</div>
+        </div>
+        <div class="setting-control">
+          <div class="toggle-switch" id="showAvatarEverywhere"></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="save-button" id="saveSettings">
+      💾 Save Settings
+    </button>
+
+    <div class="success-message" id="successMessage">
+      ✅ Settings saved successfully!
+    </div>
+  </div>
+
+  <script>
+    class StudyBuddyOptions {
+      constructor() {
+        this.init();
+      }
+
+      async init() {
+        await this.loadSettings();
+        this.setupEventListeners();
+      }
+
+      async loadSettings() {
+        const data = await chrome.storage.local.get(['settings', 'userData']);
+        const settings = data.settings || {};
+        const userData = data.userData || {};
+
+        // Load notification settings
+        document.getElementById('enableNotifications').classList.toggle('active', 
+          settings.enableNotifications !== false);
+        document.getElementById('reminderInterval').value = settings.reminderInterval || 30;
+
+        // Load goal settings
+        document.getElementById('dailyGoal').value = userData.stats?.dailyGoal || 120;
+        document.getElementById('strictMode').classList.toggle('active', 
+          settings.strictMode === true);
+
+        // Load website categories
+        const categories = settings.categories || {
+          productive: ['github.com', 'stackoverflow.com', 'coursera.org', 'khanacademy.org', 'duolingo.com'],
+          distracting: ['youtube.com', 'tiktok.com', 'instagram.com', 'twitter.com', 'reddit.com'],
+          neutral: ['google.com', 'wikipedia.org']
+        };
+
+        document.getElementById('productiveSites').value = categories.productive.join('\n');
+        document.getElementById('distractingSites').value = categories.distracting.join('\n');
+        document.getElementById('neutralSites').value = categories.neutral.join('\n');
+
+        // Load avatar settings
+        document.getElementById('avatarPersonality').value = settings.avatarPersonality || 'encouraging';
+        document.getElementById('showAvatarEverywhere').classList.toggle('active', 
+          settings.showAvatarEverywhere === true);
+      }
+
+      setupEventListeners() {
+        // Toggle switches
+        document.querySelectorAll('.toggle-switch').forEach(toggle => {
+          toggle.addEventListener('click', () => {
+            toggle.classList.toggle('active');
+          });
+        });
+
+        // Save button
+        document.getElementById('saveSettings').addEventListener('click', () => {
+          this.saveSettings();
+        });
+      }
+
+      async saveSettings() {
+        // Collect all settings
+        const settings = {
+          enableNotifications: document.getElementById('enableNotifications').classList.contains('active'),
+          reminderInterval: parseInt(document.getElementById('reminderInterval').value) || 30,
+          strictMode: document.getElementById('strictMode').classList.contains('active'),
+          categories: {
+            productive: document.getElementById('productiveSites').value
+              .split('\n').map(s => s.trim()).filter(s => s),
+            distracting: document.getElementById('distractingSites').value
+              .split('\n').map(s => s.trim()).filter(s => s),
+            neutral: document.getElementById('neutralSites').value
+              .split('\n').map(s => s.trim()).filter(s => s)
+          },
+          avatarPersonality: document.getElementById('avatarPersonality').value,
+          showAvatarEverywhere: document.getElementById('showAvatarEverywhere').classList.contains('active')
+        };
+
+        // Update user data with daily goal
+        const data = await chrome.storage.local.get(['userData']);
+        const userData = data.userData || {};
+        if (!userData.stats) userData.stats = {};
+        userData.stats.dailyGoal = parseInt(document.getElementById('dailyGoal').value) || 120;
+
+        // Save to storage
+        await chrome.storage.local.set({ settings, userData });
+
+        // Show success message
+        const successMessage = document.getElementById('successMessage');
+        successMessage.style.display = 'block';
+        setTimeout(() => {
+          successMessage.style.display = 'none';
+        }, 3000);
+
+        // Notify background script of settings change
+        chrome.runtime.sendMessage({ action: 'settingsUpdated' });
+      }
+    }
+
+    // Initialize options page
+    document.addEventListener('DOMContentLoaded', () => {
+      new StudyBuddyOptions();
+    });
+  </script>
+</body>
+</html>

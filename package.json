@@ -1,0 +1,23 @@
+{
+  "name": "study-buddy-extension",
+  "version": "1.0.0",
+  "description": "A teen-friendly Chrome extension with avatar companions for gamified learning",
+  "main": "manifest.json",
+  "scripts": {
+    "build": "echo 'Building extension...' && python3 create_simple_icons.py",
+    "test": "echo 'Testing extension functionality...'",
+    "package": "zip -r study-buddy-extension.zip . -x '*.git*' '*.DS_Store*' 'node_modules/*' 'package*.json' 'create_*.py' 'test/*'",
+    "install": "echo 'Please follow README.md instructions for Chrome extension installation'"
+  },
+  "keywords": ["chrome-extension", "study", "productivity", "gamification", "teen", "avatar", "education"],
+  "author": "Study Buddy Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/study-buddy-extension"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/study-buddy-extension/issues"
+  },
+  "homepage": "https://github.com/yourusername/study-buddy-extension#readme"
+}

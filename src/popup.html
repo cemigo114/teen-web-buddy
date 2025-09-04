@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Buddy</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header with Avatar -->
+    <div class="header">
+      <div class="avatar-container">
+        <div id="avatarDisplay" class="avatar-main">😊</div>
+        <div class="avatar-mood" id="avatarMood">Happy</div>
+      </div>
+      <div class="user-info">
+        <h2 id="greeting">Hey Champion!</h2>
+        <div class="level-info">
+          <span class="level">Level <span id="userLevel">1</span></span>
+          <div class="xp-bar">
+            <div class="xp-fill" id="xpFill"></div>
+            <span class="xp-text"><span id="currentXP">0</span>/<span id="maxXP">100</span> XP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Dashboard -->
+    <div class="stats-section">
+      <div class="stat-card productive">
+        <div class="stat-icon">📚</div>
+        <div class="stat-content">
+          <div class="stat-value" id="productiveTime">0m</div>
+          <div class="stat-label">Study Time</div>
+        </div>
+      </div>
+      <div class="stat-card streak">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-content">
+          <div class="stat-value" id="streakCount">0</div>
+          <div class="stat-label">Day Streak</div>
+        </div>
+      </div>
+      <div class="stat-card goal">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-content">
+          <div class="stat-value" id="goalProgress">0%</div>
+          <div class="stat-label">Daily Goal</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Circle -->
+    <div class="progress-section">
+      <div class="progress-circle">
+        <svg class="progress-ring" width="120" height="120">
+          <circle cx="60" cy="60" r="50" stroke="#e0e7ff" stroke-width="8" fill="none"/>
+          <circle id="progressCircle" cx="60" cy="60" r="50" stroke="#667eea" stroke-width="8" 
+                  fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/>
+        </svg>
+        <div class="progress-content">
+          <div class="progress-time" id="todayTime">0m</div>
+          <div class="progress-label">Today</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="actions-section">
+      <button class="action-btn primary" id="focusModeBtn">
+        <span class="btn-icon">🎯</span>
+        <span class="btn-text">Focus Mode</span>
+      </button>
+      <button class="action-btn secondary" id="customizeAvatarBtn">
+        <span class="btn-icon">🎨</span>
+        <span class="btn-text">Customize Avatar</span>
+      </button>
+    </div>
+
+    <!-- Recent Achievements -->
+    <div class="achievements-section" id="achievementsSection">
+      <h3>🏆 Recent Achievements</h3>
+      <div class="achievements-list" id="achievementsList">
+        <!-- Achievements will be dynamically populated -->
+      </div>
+    </div>
+
+    <!-- Avatar Customization Panel -->
+    <div class="avatar-customization" id="avatarCustomization" style="display: none;">
+      <div class="customization-header">
+        <h3>🎨 Customize Your Avatar</h3>
+        <button class="close-btn" id="closeCustomization">✕</button>
+      </div>
+      
+      <div class="avatar-preview">
+        <div class="avatar-display" id="avatarPreview">😊</div>
+      </div>
+
+      <div class="customization-options">
+        <div class="option-group">
+          <label>Style:</label>
+          <div class="option-buttons">
+            <button class="option-btn" data-type="style" data-value="friendly">😊</button>
+            <button class="option-btn" data-type="style" data-value="cool">😎</button>
+            <button class="option-btn" data-type="style" data-value="nerdy">🤓</button>
+            <button class="option-btn" data-type="style" data-value="excited">🤩</button>
+          </div>
+        </div>
+
+        <div class="option-group">
+          <label>Accessories:</label>
+          <div class="option-buttons">
+            <button class="option-btn" data-type="accessory" data-value="none">None</button>
+            <button class="option-btn" data-type="accessory" data-value="glasses">👓</button>
+            <button class="option-btn" data-type="accessory" data-value="headphones">🎧</button>
+            <button class="option-btn" data-type="accessory" data-value="crown">👑</button>
+          </div>
+        </div>
+
+        <div class="option-group">
+          <label>Mood:</label>
+          <div class="option-buttons">
+            <button class="option-btn" data-type="mood" data-value="happy">😊</button>
+            <button class="option-btn" data-type="mood" data-value="excited">🤩</button>
+            <button class="option-btn" data-type="mood" data-value="content">😌</button>
+            <button class="option-btn" data-type="mood" data-value="determined">😤</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="save-avatar-btn" id="saveAvatarBtn">
+        <span>💾 Save Avatar</span>
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <button class="footer-btn" id="statsBtn">📊 Stats</button>
+      <button class="footer-btn" id="settingsBtn">⚙️ Settings</button>
+      <button class="footer-btn" id="helpBtn">❓ Help</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
